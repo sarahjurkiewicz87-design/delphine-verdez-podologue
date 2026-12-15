@@ -896,3 +896,22 @@ dialog::backdrop { background: #1d293688; }
     justify-self: center;
   }
 }
+
+/* Transition ondulée : accueil bleu nuit vers la praticienne. */
+.about {
+  position: relative;
+}
+.about::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  inset-inline: 0;
+  height: clamp(30px, 4.2vw, 60px);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'%3E%3Cpath fill='%231b2835' d='M0 0H1440V10C1190 16 1030 76 775 76S290 3 0 56Z'/%3E%3C/svg%3E") no-repeat center / 100% 100%;
+  pointer-events: none;
+}
+@media (max-width: 760px) {
+  .about::before {
+    height: 32px;
+  }
+}
