@@ -159,3 +159,100 @@ if ('IntersectionObserver' in window && !reducedMotion.matches) {
   setupMobileReveals();
   whyMobile.addEventListener('change', setupMobileReveals);
 }
+
+/* Natural scrolling: no wheel/touch interception and an intact fallback. */
+(() => {
+  const section = document.getElementById('soins');
+  if (!section) return;
+  const cards = [...section.querySelectorAll('.care-card')];
+  if (cards.length !== 4) return;
+  const enabled = matchMedia('(max-width: 760px) and (min-height: 480px) and (prefers-reduced-motion: no-preference)');
+  const stage = document.createElement('div');
+  stage.className = 'care-story-stage';
+  stage.dataset.slide = '0';
+  const heading = document.createElement('header');
+  heading.className = 'care-story-header';
+  heading.innerHTML = '<p class="eyebrow">Pédicurie-podologie</p><h2>Les soins et consultations</h2>';
+  stage.append(heading);
+  const stack = document.createElement('div');
+  stack.className = 'care-story-scenes';
+  const scenes = cards.map((card, i) => {
+    const scene = document.createElement('article');
+    scene.className = 'care-story-scene' + (i === 0 ? ' is-active' : '');
+    scene.id = 'care-story-' + (i + 1);
+    scene.setAttribute('aria-hidden', i === 0 ? 'false' : 'true');
+    const art = document.createElement('div');
+    art.className = 'care-story-art';
+    const icon = card.querySelector('svg').cloneNode(true);
+    icon.removeAttribute('class');
+    art.setAttribute('aria-hidden', 'true');
+    art.append(icon);
+    const kicker = document.createElement('p');
+    kicker.className = 'care-story-kicker';
+    kicker.textContent = 'Soin ' + (i + 1) + ' sur ' + cards.length;
+    scene.append(art, kicker, card.querySelector('h3').cloneNode(true), card.querySelector('p:not(.eyebrow)').cloneNode(true));
+    stack.append(scene);
+    return scene;
+  });
+  stage.append(stack);
+  const controls = document.createElement('div');
+  controls.className = 'care-story-controls';
+  const steps = document.createElement('div');
+  steps.className = 'care-story-steps';
+  steps.setAttribute('role','group');
+  steps.setAttribute('aria-label','Accéder aux soins');
+  const labels = ['Pédicurie', 'Ongles', 'Ort. d’orteils', 'Diabète / oncologie'];
+  const buttons = labels.map((label, i) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = label;
+    button.setAttribute('aria-label', cards[i].querySelector('h3').textContent);
+    button.setAttribute('aria-controls', scenes[i].id);
+    button.setAttribute('aria-current', i === 0 ? 'true' : 'false');
+    button.addEventListener('click', () => {
+      const travel = Math.max(0, section.offsetHeight - stage.offsetHeight);
+      const top = window.scrollY + section.getBoundingClientRect().top + travel * i / (cards.length - 1);
+      window.scrollTo({top, behavior:'smooth'});
+    });
+    steps.append(button);
+    return button;
+  });
+  const hint = document.createElement('p');
+  hint.className = 'care-story-hint';
+  hint.innerHTML = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3V16M5 11l5 5 5-5"/></svg><span>Défiler pour découvrir les soins</span>';
+  controls.append(steps, hint);
+  stage.append(controls);
+  section.append(stage);
+  let current = -1;
+  function show(index) {
+    if (index === current) return;
+    current = index;
+    stage.dataset.slide = String(index);
+    scenes.forEach((scene, i) => {
+      scene.classList.toggle('is-active', i === index);
+      scene.setAttribute('aria-hidden', i === index ? 'false' : 'true');
+      buttons[i].setAttribute('aria-current', i === index ? 'true' : 'false');
+    });
+    hint.querySelector('span').textContent = index === 3 ? 'Continuer vers le cabinet' : 'Défiler pour découvrir le soin suivant';
+  }
+  let pending = false;
+  function update() {
+    pending = false;
+    if (!enabled.matches) return;
+    const rect = section.getBoundingClientRect();
+    const travel = Math.max(1, section.offsetHeight - stage.offsetHeight);
+    const progress = Math.min(1, Math.max(0, -rect.top / travel));
+    show(Math.round(progress * (cards.length - 1)));
+  }
+  function schedule() {
+    if (!pending) { pending = true; requestAnimationFrame(update); }
+  }
+  function setup() {
+    section.classList.toggle('care-story-enabled', enabled.matches);
+    if (enabled.matches) update();
+  }
+  window.addEventListener('scroll', schedule, {passive:true});
+  window.addEventListener('resize', setup, {passive:true});
+  enabled.addEventListener('change', setup);
+  setup();
+})();
