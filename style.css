@@ -915,3 +915,320 @@ dialog::backdrop { background: #1d293688; }
     height: 32px;
   }
 }
+
+/* Prototype indépendant : les soins défilent dans une scène fixe,
+   uniquement sur les petits écrans et avec animations autorisées. */
+@media (max-width: 760px) and (min-height: 480px) and (prefers-reduced-motion: no-preference) {
+  #soins.care-story-enabled {
+    display: block;
+    padding: 0;
+    min-height: 0;
+    height: calc(100svh + 3 * clamp(176px, 42svh, 380px));
+    position: relative;
+  }
+  #soins.care-story-enabled > .eyebrow,
+  #soins.care-story-enabled > h2,
+  #soins.care-story-enabled > .care-grid { display: none; }
+  .care-story-stage {
+    --story-bg: #e3a06b;
+    --story-ink: #1b2835;
+    --story-line: #1b283546;
+    --story-active: #1b2835;
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    padding: max(5.5rem, 11svh) max(6vw, 21px) max(4.25rem, 7svh);
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    gap: clamp(.85rem, 2.4svh, 1.65rem);
+    background-color: var(--story-bg);
+    color: var(--story-ink);
+    transition: background-color .58s cubic-bezier(.25,.7,.25,1), color .35s ease;
+    isolation: isolate;
+  }
+  .care-story-stage[data-slide="1"] { --story-bg: #925338; --story-ink: #fff7e6; --story-line: #fff7e655; --story-active: #f3e29d; }
+  .care-story-stage[data-slide="2"] { --story-bg: #1b2835; --story-ink: #f4ecdb; --story-line: #f4ecdb55; --story-active: #f3e29d; }
+  .care-story-stage[data-slide="3"] { --story-bg: #f3efe7; --story-ink: #1b2835; --story-line: #1b283546; --story-active: #a45c3d; }
+  .care-story-header {
+    padding-bottom: 1.05rem;
+    border-bottom: 1px solid var(--story-line);
+  }
+  .care-story-header .eyebrow { color: inherit; margin: 0 0 .45rem; opacity: .8; font-size: .65rem; }
+  #soins .care-story-header h2 {
+    margin: 0;
+    max-width: none;
+    white-space: normal;
+    font-size: clamp(1.7rem, 7.7vw, 2.25rem);
+    letter-spacing: -.025em;
+    line-height: 1.1;
+  }
+  .care-story-scenes {
+    position: relative;
+    min-height: 0;
+    display: grid;
+    align-items: stretch;
+  }
+  .care-story-scene {
+    grid-area: 1 / 1;
+    display: flex;
+    min-height: 0;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: clamp(.7rem, 2svh, 1.35rem);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px);
+    transition: opacity .32s ease, transform .5s cubic-bezier(.22,1,.36,1), visibility .45s;
+    pointer-events: none;
+  }
+  .care-story-scene.is-active {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    pointer-events: auto;
+  }
+  .care-story-art {
+    flex: 1 1 0;
+    width: 100%;
+    min-height: 0;
+    max-height: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 1rem;
+    padding-bottom: .2rem;
+  }
+  .care-story-art svg {
+    display: block;
+    height: 100%;
+    max-height: 145px;
+    width: 132px;
+    max-width: 40%;
+    opacity: .76;
+    stroke-width: 1.25;
+  }
+  .care-story-kicker {
+    font: 400 .67rem/1.2 var(--sans);
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: inherit;
+    opacity: .8;
+    margin: 0;
+  }
+  .care-story-scene h3 {
+    font-family: var(--serif);
+    font-size: clamp(2.5rem, 10.6vw, 3.25rem);
+    line-height: .96;
+    letter-spacing: -.025em;
+    max-width: 12ch;
+    margin: 0;
+  }
+  .care-story-scene p:not(.care-story-kicker) {
+    font-size: clamp(.91rem, 3.9vw, 1.03rem);
+    line-height: 1.55;
+    color: inherit;
+    max-width: 36ch;
+  }
+  .care-story-controls {
+    display: grid;
+    gap: .6rem;
+    width: 100%;
+  }
+  .care-story-steps { display: grid; grid-template-columns: repeat(4,1fr); gap: 7px; }
+  .care-story-steps button {
+    border: 0;
+    padding: 9px 0 6px;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    display: grid;
+    gap: .44rem;
+    min-width: 0;
+    text-align: left;
+    font: 500 .64rem/1.25 var(--sans);
+    min-height: 44px;
+    opacity: .7;
+  }
+  .care-story-steps button::before { content: ''; height: 2px; width: 100%; background: var(--story-line); }
+  .care-story-steps button[aria-current="true"] { opacity: 1; }
+  .care-story-steps button[aria-current="true"]::before { background: var(--story-active); height: 3px; }
+  .care-story-hint {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    font-size: .75rem;
+    opacity: .8;
+  }
+  .care-story-hint svg { width: 14px; height: 14px; }
+  @media (max-height: 650px) {
+    .care-story-stage { padding-top: 5.2rem; padding-bottom: 2.8rem; gap: .7rem; }
+    .care-story-header { padding-bottom: .65rem; }
+    .care-story-art { max-height: 92px; }
+    .care-story-scene { gap: .55rem; }
+    .care-story-scene h3 { font-size: clamp(2rem, 8.8vw, 2.7rem); }
+    .care-story-scene p:not(.care-story-kicker) { font-size: .9rem; line-height: 1.44; }
+  }
+  @media (max-height: 550px) {
+    .care-story-art { display: none; }
+    .care-story-stage { padding-top: 4.7rem; padding-bottom: 1.7rem; }
+    .care-story-scene h3 { font-size: 2rem; }
+  }
+}
+.care-story-stage { display: none; }
+@media (max-width: 760px) and (min-height: 480px) and (prefers-reduced-motion: no-preference) {
+  #soins.care-story-enabled > .care-story-stage { display: grid; }
+}
+
+/* Vague décorative entre les informations pratiques et le pied de page. */
+footer { position: relative; }
+footer::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  inset-inline: 0;
+  height: clamp(24px, 3.2vw, 46px);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath fill='%23f3efe7' d='M0 0H1440V15C1235 15 1080 54 820 54S290 10 0 37Z'/%3E%3C/svg%3E") no-repeat center / 100% 100%;
+  pointer-events: none;
+}
+@media (max-width: 760px) {
+  footer { padding-top: 3rem; }
+  footer::before { height: 25px; }
+
+  /* Un seul bouton flottant, sans barre de navigation. */
+  .nav, .nav.is-compact {
+    position: fixed;
+    top: max(.75rem, env(safe-area-inset-top));
+    left: auto;
+    right: max(.8rem, env(safe-area-inset-right));
+    transform: none;
+    display: block;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border-radius: 50%;
+    background: var(--cream);
+    border: 1px solid #1d29361a;
+    box-shadow: 0 .25rem 1rem #111b2720;
+    backdrop-filter: none;
+  }
+  .nav .mobile-home, .nav .nav-links, .nav .nav-btn { display: none; }
+  .nav .mobile-menu { display: block; width: 100%; height: 100%; }
+  .nav .mobile-menu summary {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    padding: 0;
+    border-radius: 50%;
+    color: var(--navy);
+  }
+  .mobile-menu summary .menu-close { display: none; }
+  .mobile-menu[open] summary .menu-close { display: block; }
+  .mobile-menu[open] summary .menu-bars { display: none; }
+  .mobile-menu[open] summary svg { transform: none; }
+  .mobile-menu-links {
+    top: calc(100% + .6rem);
+    left: auto;
+    right: 0;
+    width: min(300px, calc(100vw - 1.6rem));
+    padding: .6rem .9rem;
+    border: 1px solid #1d29361a;
+    border-radius: 1rem;
+    background: var(--ivory);
+  }
+  .nav .mobile-menu-links a {
+    min-height: 45px;
+    padding: .5rem .3rem;
+    font-size: .88rem;
+  }
+
+  /* Galerie mobile : un diptyque asymétrique, sans carrousel. */
+  #cabinet .photos {
+    display: grid;
+    grid-template-columns: minmax(0, .76fr) minmax(0, 1.24fr);
+    align-items: start;
+    gap: clamp(.55rem, 3vw, 1.25rem);
+    width: 100%;
+    overflow: visible;
+    margin-top: clamp(1.7rem, 4.8svh, 2.8rem);
+  }
+  #cabinet .photos figure {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    margin: 0;
+    aspect-ratio: auto;
+    overflow: visible;
+    border-radius: 0;
+  }
+  #cabinet .photos figure:nth-child(2) {
+    margin-top: clamp(1.4rem, 10vw, 3.5rem);
+  }
+  #cabinet .room-photo img {
+    position: static;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border-radius: .65rem;
+    object-position: center 32%;
+  }
+  #cabinet .room-photo:nth-child(2) img {
+    aspect-ratio: 1 / 1;
+    object-position: 40% center;
+  }
+  #cabinet .room-photo figcaption {
+    position: static;
+    padding: .65rem 0 0;
+    background: transparent;
+    border-radius: 0;
+    font: 400 clamp(.73rem, 3.15vw, .95rem)/1.35 var(--sans);
+    color: var(--cream);
+    opacity: .9;
+  }
+  #cabinet.gallery {
+    min-height: min(94svh, 48rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-block: clamp(5.4rem, 12svh, 7rem) clamp(5rem, 12svh, 7rem);
+  }
+}
+
+
+/* Rendez-vous accessible en permanence sans restaurer une barre complète. */
+.mobile-fixed-booking { display: none; }
+@media (max-width: 760px) {
+  .mobile-fixed-booking {
+    position: fixed;
+    top: max(.75rem, env(safe-area-inset-top));
+    left: max(.8rem, env(safe-area-inset-left));
+    z-index: 20;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .52rem;
+    min-height: 48px;
+    max-width: calc(100vw - 83px);
+    padding: .62rem 1rem;
+    border-radius: 100px;
+    background: var(--butter);
+    color: var(--navy);
+    border: 1px solid #1d29361a;
+    box-shadow: 0 .25rem 1rem #111b2720;
+    font: 600 clamp(.7rem, 3.3vw, .84rem)/1.2 var(--sans);
+    white-space: nowrap;
+  }
+  .mobile-fixed-booking svg { width: 15px; height: 15px; flex-shrink: 0; }
+  .mobile-fixed-booking:hover { background: var(--cream); }
+}
+
+
+/* Accueil mobile : retirer les mentions et la flèche inférieures,
+   sans déplacer les autres éléments de la page de garde. */
+@media (max-width: 760px) {
+  .hero-meta { visibility: hidden !important; animation: none !important; pointer-events: none; }
+}
