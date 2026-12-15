@@ -888,3 +888,11 @@ dialog::backdrop { background: #1d293688; }
 @media (max-width: 760px) {
   .hero-meta span.hero-appointment { display: inline; text-align: center; }
 }
+
+/* Portrait de la praticienne : taille plus contenue sur ordinateur. */
+@media (min-width: 761px) {
+  .portrait {
+    width: min(100%, 380px, calc((100svh - var(--about-top) - var(--about-bottom)) * .8));
+    justify-self: center;
+  }
+}
