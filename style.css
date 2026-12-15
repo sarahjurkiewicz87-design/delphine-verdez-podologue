@@ -1240,3 +1240,48 @@ html { background-color: #fff; color-scheme: light; }
   .contact { padding-top: max(5.2rem, calc(env(safe-area-inset-top) + 4.4rem)); }
   .contact h2 { overflow-wrap: normal; }
 }
+
+/* Safari mobile : teinte neutre du navigateur, sans recolorer le site. */
+.browser-edge { display: none; }
+@media (max-width: 760px) {
+  html, body { background-color: #fff; }
+}
+@supports (-webkit-touch-callout: none) {
+  @media (max-width: 760px) {
+    .browser-edge {
+      display: block;
+      position: fixed;
+      left: 0;
+      right: 0;
+      height: 4px;
+      margin: 0;
+      padding: 0;
+      background-color: #fff;
+      z-index: 100;
+      pointer-events: none;
+    }
+    .browser-edge-top { top: 0; }
+    .browser-edge-bottom { bottom: 0; }
+  }
+}
+/* La scène suit la hauteur réellement visible lorsque Safari replie ses barres.
+   La couleur animée est portée par un fond non sticky, pas par la scène elle-même. */
+@media (max-width: 760px) and (min-height: 480px) and (prefers-reduced-motion: no-preference) {
+  #soins.care-story-enabled {
+    height: calc(100dvh + 3 * clamp(176px, 42svh, 380px));
+  }
+  #soins.care-story-enabled > .care-story-stage {
+    height: 100dvh;
+    background-color: transparent;
+    transition: color .35s ease;
+  }
+  .care-story-stage::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-color: var(--story-bg);
+    transition: background-color .58s cubic-bezier(.25,.7,.25,1);
+    pointer-events: none;
+  }
+}
