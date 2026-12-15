@@ -1232,3 +1232,11 @@ footer::before {
 @media (max-width: 760px) {
   .hero-meta { visibility: hidden !important; animation: none !important; pointer-events: none; }
 }
+
+/* Interface du navigateur claire et informations pratiques. */
+html { background-color: #fff; color-scheme: light; }
+.contact #booking { text-align: center; }
+@media (max-width: 760px) {
+  .contact { padding-top: max(5.2rem, calc(env(safe-area-inset-top) + 4.4rem)); }
+  .contact h2 { overflow-wrap: normal; }
+}
