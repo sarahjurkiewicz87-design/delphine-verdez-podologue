@@ -5,10 +5,6 @@ const updateNavigationSize = () => {
 updateNavigationSize();
 window.addEventListener('scroll', updateNavigationSize, { passive: true });
 
-const booking = document.querySelector('#booking');
-const bookingDialog = document.querySelector('#booking-dialog');
-
-booking.addEventListener('click', () => bookingDialog.showModal());
 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
