@@ -879,3 +879,12 @@ dialog::backdrop { background: #1d293688; }
     white-space: nowrap;
   }
 }
+
+/* Accueil : deux mentions utiles, sans répétition. */
+@media (min-width: 761px) {
+  .hero-meta { grid-template-columns: 1fr 1fr; }
+  .hero-meta span.hero-appointment { text-align: right; }
+}
+@media (max-width: 760px) {
+  .hero-meta span.hero-appointment { display: inline; text-align: center; }
+}
