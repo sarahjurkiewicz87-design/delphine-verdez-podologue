@@ -252,3 +252,58 @@ if ('IntersectionObserver' in window && !reducedMotion.matches) {
   enabled.addEventListener('change', setup);
   setup();
 })();
+
+/* Teinte indépendante aux deux bords du viewport, sans bande visible. */
+(() => {
+  const root = document.documentElement;
+  const meta = document.querySelector('meta[name="theme-color"]');
+  const mobile = matchMedia('(max-width: 760px)');
+  const sections = [...document.querySelectorAll('main > section, footer')];
+  const stage = document.querySelector('.care-story-stage');
+  let previousTop, previousBottom, pending = false;
+  function updateTint() {
+    pending = false;
+    if (!mobile.matches) {
+      if (meta && meta.content !== '#ffffff') meta.content = '#ffffff';
+      root.style.removeProperty('--browser-tint-top');
+      root.style.removeProperty('--browser-tint-bottom');
+      previousTop = previousBottom = undefined;
+      return;
+    }
+    const viewport = window.visualViewport;
+    const top = viewport ? viewport.offsetTop : 0;
+    const height = viewport ? viewport.height : window.innerHeight;
+    const bounds = sections.map(el => ({el, rect: el.getBoundingClientRect()}));
+    const activeStory = stage && stage.parentElement.classList.contains('care-story-enabled');
+    const storyRect = activeStory ? stage.getBoundingClientRect() : null;
+    const storyColor = activeStory ? getComputedStyle(stage).getPropertyValue('--story-bg').trim() : '';
+    const colorAt = y => {
+      if (storyRect && storyRect.top <= y && storyRect.bottom > y && storyColor) return storyColor;
+      const entry = bounds.find(({rect}) => rect.top <= y && rect.bottom > y);
+      const el = entry ? entry.el : (y < bounds[0].rect.top ? sections[0] : sections[sections.length - 1]);
+      return getComputedStyle(el).backgroundColor;
+    };
+    const topColor = colorAt(top + 1);
+    const bottomColor = colorAt(top + Math.max(1, height - 2));
+    if (topColor !== previousTop) {
+      root.style.setProperty('--browser-tint-top', topColor);
+      if (meta) meta.content = topColor;
+      previousTop = topColor;
+    }
+    if (bottomColor !== previousBottom) {
+      root.style.setProperty('--browser-tint-bottom', bottomColor);
+      previousBottom = bottomColor;
+    }
+  }
+  function scheduleTint() {
+    if (!pending) { pending = true; requestAnimationFrame(updateTint); }
+  }
+  window.addEventListener('scroll', scheduleTint, {passive: true});
+  window.addEventListener('resize', scheduleTint, {passive: true});
+  window.addEventListener('pageshow', scheduleTint);
+  window.visualViewport?.addEventListener('resize', scheduleTint, {passive: true});
+  window.visualViewport?.addEventListener('scroll', scheduleTint, {passive: true});
+  mobile.addEventListener('change', scheduleTint);
+  if (stage) new MutationObserver(scheduleTint).observe(stage, {attributes: true, attributeFilter: ['data-slide']});
+  updateTint();
+})();
