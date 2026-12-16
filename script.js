@@ -307,3 +307,36 @@ if ('IntersectionObserver' in window && !reducedMotion.matches) {
   if (stage) new MutationObserver(scheduleTint).observe(stage, {attributes: true, attributeFilter: ['data-slide']});
   updateTint();
 })();
+
+/* Masquer le bouton fixe uniquement quand le bouton principal est réellement visible. */
+(() => {
+  const fixed = document.querySelector('.mobile-fixed-booking');
+  const primary = document.querySelector('.hero-btn');
+  if (!fixed || !primary || !('IntersectionObserver' in window)) return;
+  const mobile = matchMedia('(max-width:760px)');
+  let visible = false;
+  const sync = () => fixed.classList.toggle('is-redundant', mobile.matches && visible);
+  new IntersectionObserver(([entry]) => { visible = entry.intersectionRatio >= .75; sync(); }, {threshold:[0,.75,1]}).observe(primary);
+  mobile.addEventListener('change', sync);
+})();
+/* Agrandissement des photos avec fermeture clavier et clic hors de la photo. */
+(() => {
+  const modal = document.querySelector('#photo-dialog');
+  if (!modal || typeof modal.showModal !== 'function') return;
+  const image = modal.querySelector('img');
+  const caption = modal.querySelector('.photo-dialog-caption');
+  const close = modal.querySelector('.photo-dialog-close');
+  let opener;
+  for (const link of document.querySelectorAll('.photo-zoom')) {
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault(); opener=link;
+      image.src=link.href; image.alt=link.querySelector('img').alt;
+      caption.textContent=link.closest('figure').querySelector('figcaption').textContent;
+      modal.showModal(); close.focus();
+    });
+  }
+  close.addEventListener('click',()=>modal.close());
+  modal.addEventListener('click',event=>{if(event.target===modal)modal.close();});
+  modal.addEventListener('close',()=>{ image.removeAttribute('src'); opener?.focus({preventScroll:true}); });
+})();
