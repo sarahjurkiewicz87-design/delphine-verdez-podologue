@@ -1296,3 +1296,27 @@ html { background-color: #fff; color-scheme: light; }
   .browser-edge-top { background-color: var(--browser-tint-top); }
   .browser-edge-bottom { background-color: var(--browser-tint-bottom); }
 }
+
+/* Finitions : navigation, photos et informations. */
+.mobile-fixed-booking { transition: opacity .24s ease, transform .24s ease; }
+@media (max-width:760px) {
+  .mobile-fixed-booking.is-redundant { opacity:0; transform:translateY(-8px); pointer-events:none; visibility:hidden; }
+}
+.photo-zoom { display:block; position:absolute; inset:0; cursor:zoom-in; border-radius:inherit; }
+.photo-zoom:focus-visible { outline-offset:-5px; }
+@media (max-width:760px) { #cabinet .photo-zoom { position:relative; inset:auto; width:100%; } }
+.photo-dialog { position:fixed; inset:0; width:min(94vw, 1000px); max-width:none; max-height:94dvh; margin:auto; padding:0; background:#1b2835; color:#f4ecdb; border:0; border-radius:14px; overflow:auto; }
+.photo-dialog::backdrop { background:#101923e8; }
+.photo-dialog img { display:block; width:100%; height:auto; max-height:80dvh; object-fit:contain; }
+.photo-dialog-close { position:absolute; z-index:1; top:12px; right:12px; width:44px; height:44px; border:0; border-radius:50%; color:#1b2835; background:#f4ecdb; font:400 28px/1 var(--sans); cursor:pointer; }
+.photo-dialog-caption { margin:0; padding:12px 20px; text-align:center; font-size:.9rem; }
+.faq-title { color:var(--navy); font-size:clamp(2.4rem,5vw,4rem); line-height:1.04; margin-bottom:clamp(1rem,3vw,2rem); }
+.care-card .line-art, .care-story-art svg { stroke-linecap:round; stroke-linejoin:round; }
+.care-story-art svg { stroke-width:1.45; opacity:.72; }
+.contact-phone, .contact-info .email a { text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.2em; }
+.map figcaption { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:.3rem .6rem; }
+.map figcaption .apple-route { text-decoration:underline; text-underline-offset:.2em; }
+.footer-name { display:flex; flex-direction:column; align-items:center; gap:.8rem; }
+.footer-mark { width:50px; height:50px; object-fit:contain; border:1px solid #f3e29d44; border-radius:50%; }
+.footer-links a { text-decoration:underline; text-underline-offset:.2em; }
+@media (prefers-reduced-motion:reduce) { .mobile-fixed-booking { transition:none; } }
