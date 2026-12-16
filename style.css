@@ -1288,3 +1288,11 @@ html { background-color: #fff; color-scheme: light; }
     pointer-events: none;
   }
 }
+
+/* Prolonger la couleur visible du site dans les deux barres de Safari. */
+@media (max-width: 760px) {
+  html { --browser-tint-top: #1b2835; --browser-tint-bottom: #1b2835; }
+  html, body { background-color: var(--browser-tint-top); }
+  .browser-edge-top { background-color: var(--browser-tint-top); }
+  .browser-edge-bottom { background-color: var(--browser-tint-bottom); }
+}
