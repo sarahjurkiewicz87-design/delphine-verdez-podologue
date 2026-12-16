@@ -1313,7 +1313,7 @@ html { background-color: #fff; color-scheme: light; }
 .faq-title { color:var(--navy); font-size:clamp(2.4rem,5vw,4rem); line-height:1.04; margin-bottom:clamp(1rem,3vw,2rem); }
 .care-card .line-art, .care-story-art svg { stroke-linecap:round; stroke-linejoin:round; }
 .care-story-art svg { stroke-width:1.45; opacity:.72; }
-.contact-phone, .contact-info .email a { text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.2em; }
+.contact-phone, .contact-info .email a { text-decoration: none; }
 .map figcaption { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:.3rem .6rem; }
 .map figcaption .apple-route { text-decoration:underline; text-underline-offset:.2em; }
 .footer-name { display:flex; flex-direction:column; align-items:center; gap:.8rem; }
