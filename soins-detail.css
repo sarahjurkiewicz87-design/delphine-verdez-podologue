@@ -133,3 +133,17 @@ body.detail-page {background:var(--ivory);color:var(--ink);}
  .detail-page .footer-links{grid-template-columns:1fr;gap:.6rem;text-align:left;}
  .detail-page .footer-links span:last-child{text-align:left;}
 }
+
+/* Alternance symétrique : largeur constante du texte et du visuel. */
+.detail-treatment > div { min-width:0; }
+.detail-treatment .detail-illustration { width:100%; min-width:0; }
+.detail-treatment .detail-illustration svg { display:block; width:100%; height:auto; aspect-ratio:360/224; max-height:none; }
+@media(min-width:761px) {
+ .detail-page .detail-treatment { grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr); align-items:center; }
+ .detail-page .detail-treatment:nth-of-type(even) { grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr); }
+ .detail-page .detail-treatment:nth-of-type(even) .detail-illustration { order:2; }
+}
+@media(max-width:760px) {
+ .detail-treatment .detail-illustration { max-width:360px; justify-self:center; }
+ .detail-treatment .detail-illustration svg { max-height:224px; }
+}
