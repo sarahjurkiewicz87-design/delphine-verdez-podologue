@@ -138,3 +138,18 @@ body.detail-page {background:var(--ivory);color:var(--ink);}
  .detail-treatment .detail-illustration { max-width:360px; justify-self:center; }
  .detail-treatment .detail-illustration svg { max-height:224px; }
 }
+
+/* Lecture épurée des fiches de soins. */
+.detail-treatment .clinical-photo img { display:block; width:100%; height:auto; aspect-ratio:4/3; object-fit:contain; background:#e8e4da; border-radius:12px; }
+.detail-treatment .detail-illustration[hidden] {display:none!important;}
+.detail-treatment .detail-illustration:not([hidden]) {grid-row:1;}
+.detail-treatment > div {grid-row:1;}
+.detail-treatment h3 {font-size:.77rem;letter-spacing:0;text-transform:none;font-weight:600;color:var(--navy);margin:1rem 0 .3rem;}
+.detail-treatment h2 {margin-bottom:.75rem;}
+.detail-treatment .detail-illustration figcaption {font-size:.7rem;line-height:1.45;margin-top:.4rem;}
+.detail-references {margin:1.7rem 0 0;border-top:1px solid #56697a35;padding:1.1rem 0 .4rem;color:var(--navy);font-size:.79rem;}
+.detail-references summary {cursor:pointer;font-weight:500;min-height:44px;display:list-item;padding:.6rem 0;}
+.detail-references ul {margin:.3rem 0 .7rem;padding-left:1.2rem;}
+.detail-references li {margin:.35rem 0;}
+.detail-references a {text-decoration:underline;text-underline-offset:.2em;}
+@media(max-width:760px){.detail-treatment .detail-illustration:not([hidden]),.detail-treatment > div{grid-row:auto;}}
