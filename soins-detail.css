@@ -113,11 +113,6 @@ body.detail-page {background:var(--ivory);color:var(--ink);}
 .detail-page .detail-book p {font-size:.8rem;margin:0;max-width:none;}
 .detail-page .detail-book .button {background:var(--navy);color:var(--cream);flex:none;text-align:center;padding:.8rem 1.2rem;}
 .detail-page .detail-book .button span {margin-left:.5rem;}
-.detail-page footer {background:var(--navy);padding:1.6rem 6vw 1.35rem;}
-.detail-page footer::before {content:none;display:none;}
-.detail-page .footer-name {max-width:1080px;margin:0 auto 1rem;align-items:flex-start;gap:.15rem;text-align:left;color:var(--butter);font:500 1.8rem/1.1 var(--serif);}
-.detail-page .footer-name span {font:400 .72rem/1.5 var(--sans);color:var(--cream);}
-.detail-page .footer-links {max-width:1080px;margin:auto;padding-top:.9rem;font-size:.7rem;line-height:1.6;gap:1rem;opacity:1;}
 @media(max-width:1150px){.detail-page .detail-book{margin-inline:6vw;}}
 @media(max-width:760px){
  .detail-page .detail-hero{padding:5.8rem 6vw 0;}
@@ -128,10 +123,6 @@ body.detail-page {background:var(--ivory);color:var(--ink);}
  .detail-page .detail-index-links a{min-height:44px;font-size:.78rem;}
  .detail-page .detail-book{flex-direction:column;align-items:flex-start;padding:1.25rem;margin-bottom:1.6rem;gap:.9rem;}
  .detail-page .detail-book .button{width:100%;}
- .detail-page footer{padding:1.4rem 6vw;}
- .detail-page .footer-name{font-size:1.65rem;align-items:flex-start;text-align:left;}
- .detail-page .footer-links{grid-template-columns:1fr;gap:.6rem;text-align:left;}
- .detail-page .footer-links span:last-child{text-align:left;}
 }
 
 /* Alternance symétrique : largeur constante du texte et du visuel. */
