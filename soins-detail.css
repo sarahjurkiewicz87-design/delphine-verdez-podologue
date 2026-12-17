@@ -153,3 +153,18 @@ body.detail-page {background:var(--ivory);color:var(--ink);}
 .detail-references li {margin:.35rem 0;}
 .detail-references a {text-decoration:underline;text-underline-offset:.2em;}
 @media(max-width:760px){.detail-treatment .detail-illustration:not([hidden]),.detail-treatment > div{grid-row:auto;}}
+
+/* Sommaire mobile compact, commun aux quatre fiches. */
+@media(max-width:760px){
+.detail-page .detail-index{padding:.2rem 0 .85rem;}
+.detail-page .detail-index h2{margin:0;}
+.detail-page .detail-index-links{display:grid;grid-template-columns:1fr;gap:0;margin-top:.35rem;}
+.detail-page .detail-index-links a{border:0;border-bottom:1px solid #56697a20;border-radius:0;background:transparent;min-height:44px;padding:.45rem 0;justify-content:space-between;font-size:.82rem;}
+.detail-page .detail-index-links a::after{content:"↘";margin-left:.7rem;color:var(--navy);}
+.detail-page .detail-index-links a[href="#remboursement"]{background:transparent;color:var(--navy);font-weight:600;}
+.detail-page .detail-index-links a:last-child{border-bottom:0;}
+.detail-page .detail-index-toggle{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:44px;border:0;background:transparent;color:var(--navy);font:500 .78rem/1.5 var(--sans);text-transform:uppercase;letter-spacing:.1em;padding:0;cursor:pointer;}
+.detail-page .detail-index-toggle::after{content:"+";font-size:1.25rem;}
+.detail-page .detail-index-toggle[aria-expanded="true"]::after{content:"−";}
+.detail-page .detail-index-links[hidden]{display:none;}
+}
