@@ -1327,8 +1327,8 @@ body { color: var(--ink); }
 .hero { background: #56697A; }
 .hero-emblem-ring { border:0; }
 .hero-emblem-ring::before { content:none; }
-.hero-logo { display:block; width:100%; height:auto; object-fit:contain; filter: drop-shadow(0 1px 1px #f3efe780); }
-.footer-mark { width:72px; height:72px; border:0; border-radius:0; filter:drop-shadow(0 1px 1px #f3efe780); }
+.hero-logo { display:block; width:100%; height:auto; object-fit:contain; filter:none; }
+.footer-mark { width:72px; height:72px; border:0; border-radius:0; filter:none; }
 .hero .hero-btn, .mobile-fixed-booking, .nav .mobile-menu summary { color:var(--ink); }
 .about-copy > p:not(.eyebrow) { color:var(--ink); }
 .care-card.c1 { color:var(--ink); }
@@ -1342,3 +1342,7 @@ body { color: var(--ink); }
   .care-story-stage[data-slide="0"] { --story-ink:var(--ink); --story-active:var(--ink); --story-line:#26364246; }
   .care-story-stage[data-slide="3"] { --story-ink:var(--ink); --story-line:#26364246; }
 }
+
+/* Logo vectoriel, sans halo ni contour artificiel. */
+@media (min-width:761px) { .hero-emblem-ring { width:min(82%, 27rem); } }
+.hero-logo { image-rendering:auto; }
