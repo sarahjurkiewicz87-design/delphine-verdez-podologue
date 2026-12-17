@@ -54,50 +54,50 @@ window.addEventListener('resize', syncWhy, {passive: true});
 whyControls.classList.add('is-ready');
 syncWhy();
 
-for (const question of document.querySelectorAll('.faq details')) {
-  const summary = question.querySelector('summary');
-  const answer = question.querySelector('.faq-answer');
-  if (typeof answer.animate !== 'function') continue;
-
-  let animation = null;
-  let expanding = question.open;
-
-  summary.addEventListener('click', (event) => {
-    if (reducedMotion.matches) {
-      if (animation) {
-        animation.cancel();
-        animation = null;
-        question.open = expanding;
-      }
-      return;
-    }
-
-    event.preventDefault();
-    const startHeight = question.open ? answer.getBoundingClientRect().height : 0;
-    const startOpacity = question.open ? getComputedStyle(answer).opacity : 0;
-    expanding = animation ? !expanding : !question.open;
-    animation?.cancel();
-
-    // Le contenu reste visible le temps de terminer la fermeture.
-    question.open = true;
-    const endHeight = expanding ? answer.getBoundingClientRect().height : 0;
-    const transition = answer.animate([
-      { height: `${startHeight}px`, opacity: startOpacity },
-      { height: `${endHeight}px`, opacity: expanding ? 1 : 0 }
-    ], {
-      duration: 340,
-      easing: 'cubic-bezier(.25, .65, .25, 1)',
-      fill: 'both'
-    });
-    animation = transition;
-    transition.onfinish = () => {
-      if (animation !== transition) return;
-      question.open = expanding;
+/* FAQ : une seule réponse ouverte, transitions conservées. */
+(() => {
+  const questions = [...document.querySelectorAll('.faq details')];
+  const controllers = [];
+  for (const question of questions) {
+    const summary = question.querySelector('summary');
+    const answer = question.querySelector('.faq-answer');
+    if (!summary || !answer) continue;
+    // Le groupement natif reste disponible si JavaScript ne se charge pas.
+    question.removeAttribute('name');
+    let animation = null;
+    let desired = question.open;
+    function setOpen(open) {
+      if (desired === open && (animation || question.open === open)) return;
+      const startHeight = question.open ? answer.getBoundingClientRect().height : 0;
+      const startOpacity = question.open ? Number(getComputedStyle(answer).opacity) : 0;
+      desired = open;
+      animation?.cancel();
       animation = null;
-      transition.cancel();
-    };
-  });
-}
+      if (reducedMotion.matches || typeof answer.animate !== 'function') { question.open = open; return; }
+      question.open = true;
+      const endHeight = open ? answer.getBoundingClientRect().height : 0;
+      const transition = answer.animate([
+        {height: startHeight + 'px', opacity: startOpacity},
+        {height: endHeight + 'px', opacity: open ? 1 : 0}
+      ], {duration:340, easing:'cubic-bezier(.25,.65,.25,1)', fill:'both'});
+      animation = transition;
+      transition.onfinish = () => {
+        if (animation !== transition) return;
+        question.open = desired;
+        animation = null;
+        transition.cancel();
+      };
+    }
+    const controller = {question,setOpen,isOpen:()=>desired};
+    controllers.push(controller);
+    summary.addEventListener('click', event => {
+      event.preventDefault();
+      const open = !controller.isOpen();
+      if (open) for (const other of controllers) if (other !== controller) other.setOpen(false);
+      controller.setOpen(open);
+    });
+  }
+})();
 
 if ('IntersectionObserver' in window && !reducedMotion.matches) {
   const elements = document.querySelectorAll([
