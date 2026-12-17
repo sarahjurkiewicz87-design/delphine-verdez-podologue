@@ -187,6 +187,9 @@ if ('IntersectionObserver' in window && !reducedMotion.matches) {
     kicker.className = 'care-story-kicker';
     kicker.textContent = 'Soin ' + (i + 1) + ' sur ' + cards.length;
     scene.append(art, kicker, card.querySelector('h3').cloneNode(true), card.querySelector('p:not(.eyebrow)').cloneNode(true));
+    const link = card.querySelector('.care-detail-link');
+    if (link) scene.append(link.cloneNode(true));
+    scene.inert = i !== 0;
     stack.append(scene);
     return scene;
   });
@@ -226,6 +229,7 @@ if ('IntersectionObserver' in window && !reducedMotion.matches) {
     stage.dataset.slide = String(index);
     scenes.forEach((scene, i) => {
       scene.classList.toggle('is-active', i === index);
+      scene.inert = i !== index;
       scene.setAttribute('aria-hidden', i === index ? 'false' : 'true');
       buttons[i].setAttribute('aria-current', i === index ? 'true' : 'false');
     });
