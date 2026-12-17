@@ -90,3 +90,46 @@ body.detail-page {background:var(--ivory);color:var(--ink);}
  .detail-illustration svg { max-height:200px; }
  .detail-index-links a { min-height:44px; }
 }
+
+/* Pages de soins : ouverture éditoriale et fermeture compacte, indépendantes de l'accueil. */
+.detail-page .detail-hero {background:var(--ivory);color:var(--ink);padding:clamp(6.7rem,12vh,8.2rem) 6vw 0;}
+.detail-page .detail-hero-inner {display:block;max-width:1080px;margin:auto;padding:0 0 1.65rem;border-bottom:1px solid #56697a35;}
+.detail-page .detail-hero-inner > div {max-width:850px;}
+.detail-page .detail-back {color:var(--navy);font-size:.77rem;line-height:1.5;margin-bottom:1.05rem;border:0;}
+.detail-page .detail-back:hover {text-decoration:underline;text-underline-offset:.2em;}
+.detail-page .detail-kicker {display:flex;align-items:center;gap:.65rem;color:#75482f;font-size:.67rem;letter-spacing:.15em;margin-bottom:.6rem;}
+.detail-kicker span {display:inline-block;width:25px;height:7px;background:var(--detail-accent,var(--orange));border-radius:8px;}
+.detail-page .detail-hero h1 {font-size:clamp(2.8rem,5vw,4.35rem);line-height:1.03;color:var(--navy);margin:0 0 .65rem;font-weight:500;letter-spacing:-.02em;}
+.detail-page .detail-hero p:not(.eyebrow) {max-width:68ch;font-size:1rem;line-height:1.6;color:var(--ink);}
+.detail-page .detail-content {max-width:calc(1080px + 12vw);padding:1.3rem 6vw 2.4rem;}
+.detail-page .detail-index {padding:0 0 1.25rem;}
+.detail-page .detail-index h2 {font:500 .72rem/1.5 var(--sans);text-transform:uppercase;letter-spacing:.12em;color:var(--navy);margin-bottom:.7rem;}
+.detail-page .detail-index-links a {background:transparent;border-color:#56697a55;border-radius:6px;min-height:40px;padding:.5rem .75rem;}
+.detail-page .detail-index-links a:hover {background:#f4ecdb;}
+.detail-page .detail-index-links a[href="#remboursement"] {background:var(--butter);border-color:transparent;}
+.detail-page .detail-treatment:first-of-type {padding-top:1.55rem;}
+.detail-page .detail-book {display:flex;align-items:center;justify-content:space-between;gap:1.3rem;text-align:left;background:var(--butter);color:var(--ink);max-width:1080px;margin:0 auto 2.5rem;padding:1.45rem 1.8rem;border-radius:10px;}
+.detail-page .detail-book h2 {font-size:clamp(1.7rem,3vw,2.25rem);margin:0 0 .3rem;line-height:1.12;}
+.detail-page .detail-book p {font-size:.8rem;margin:0;max-width:none;}
+.detail-page .detail-book .button {background:var(--navy);color:var(--cream);flex:none;text-align:center;padding:.8rem 1.2rem;}
+.detail-page .detail-book .button span {margin-left:.5rem;}
+.detail-page footer {background:var(--navy);padding:1.6rem 6vw 1.35rem;}
+.detail-page footer::before {content:none;display:none;}
+.detail-page .footer-name {max-width:1080px;margin:0 auto 1rem;align-items:flex-start;gap:.15rem;text-align:left;color:var(--butter);font:500 1.8rem/1.1 var(--serif);}
+.detail-page .footer-name span {font:400 .72rem/1.5 var(--sans);color:var(--cream);}
+.detail-page .footer-links {max-width:1080px;margin:auto;padding-top:.9rem;font-size:.7rem;line-height:1.6;gap:1rem;opacity:1;}
+@media(max-width:1150px){.detail-page .detail-book{margin-inline:6vw;}}
+@media(max-width:760px){
+ .detail-page .detail-hero{padding:5.8rem 6vw 0;}
+ .detail-page .detail-hero-inner{padding-bottom:1.2rem;}
+ .detail-page .detail-hero h1{font-size:clamp(2.6rem,10vw,3.55rem);}
+ .detail-page .detail-hero p:not(.eyebrow){font-size:.93rem;}
+ .detail-page .detail-content{padding-top:1rem;padding-bottom:1.7rem;}
+ .detail-page .detail-index-links a{min-height:44px;font-size:.78rem;}
+ .detail-page .detail-book{flex-direction:column;align-items:flex-start;padding:1.25rem;margin-bottom:1.6rem;gap:.9rem;}
+ .detail-page .detail-book .button{width:100%;}
+ .detail-page footer{padding:1.4rem 6vw;}
+ .detail-page .footer-name{font-size:1.65rem;align-items:flex-start;text-align:left;}
+ .detail-page .footer-links{grid-template-columns:1fr;gap:.6rem;text-align:left;}
+ .detail-page .footer-links span:last-child{text-align:left;}
+}
